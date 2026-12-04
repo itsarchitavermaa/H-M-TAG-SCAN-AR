@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ATELIER // AR — 3D Smart Clothing Tag Scanner</title>
+    <title>H&amp;M // AR — 3D Smart Clothing Tag Scanner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
@@ -213,8 +213,8 @@
                     
                     <div class="border-t border-b border-neutral-200 py-2.5 mb-3">
                         <div class="flex items-baseline justify-between">
-                            <span class="font-semibold text-xs tracking-tight text-ink">ATELIER</span>
-                            <span id="tagSkuBadge" class="font-mono text-[10px] font-bold text-terracotta">#ATL-101</span>
+                            <span class="font-bold text-xs tracking-tight text-ink">H&amp;M</span>
+                            <span id="tagSkuBadge" class="font-mono text-[10px] font-bold text-terracotta">#HM-101</span>
                         </div>
                         <p id="tagTitlePreview" class="font-medium text-[13px] tracking-tight text-ink leading-snug mt-1">Organic Cotton Overshirt</p>
                         <p id="tagSubtitlePreview" class="font-mono text-[10px] text-sage font-medium mt-1">240 GSM • Relaxed Boxy</p>
@@ -310,7 +310,7 @@
             <div class="flex items-center gap-1 min-w-0">
                 <div class="hud-surface px-2.5 py-1.5 rounded-full flex items-center gap-1.5 shrink-0">
                     <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                    <span class="font-semibold text-[11px] tracking-[0.1em] hud-text uppercase">ATELIER</span>
+                    <span class="font-bold text-[11px] tracking-[0.1em] hud-text uppercase">H&amp;M</span>
                     <span class="font-mono text-[9px] text-terracotta font-bold">AR</span>
                 </div>
                 <button type="button" data-action="open-print-modal" title="Printable QR Tags" class="hud-surface w-7 h-7 rounded-full flex items-center justify-center hud-text hover:opacity-80 active:scale-95 transition shrink-0">
@@ -395,7 +395,7 @@
                 <div class="flex items-center justify-between gap-2 pb-2 hud-border-b">
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5 font-mono text-[9px]">
-                            <span id="deckSkuBadge" class="text-terracotta font-bold">#ATL-101</span>
+                            <span id="deckSkuBadge" class="text-terracotta font-bold">#HM-101</span>
                             <span class="hud-muted">•</span>
                             <span id="deckTraceBadge" class="text-sage font-bold truncate">3D LOCKED</span>
                         </div>
@@ -482,8 +482,8 @@
         const GARMENTS = [
             {
                 id: 'cotton-overshirt',
-                sku: '#ATL-101',
-                qrPayload: 'ATELIER:ATL-101',
+                sku: '#HM-101',
+                qrPayload: 'HM:HM-101',
                 shortName: 'Cotton Overshirt',
                 title: 'Organic Cotton Overshirt',
                 tagSpec: '240 GSM • Relaxed Boxy',
@@ -518,8 +518,8 @@
             },
             {
                 id: 'selvedge-denim',
-                sku: '#ATL-204',
-                qrPayload: 'ATELIER:ATL-204',
+                sku: '#HM-204',
+                qrPayload: 'HM:HM-204',
                 shortName: 'Selvedge Denim',
                 title: 'Raw Selvedge Denim Jacket',
                 tagSpec: '14 OZ • Boxy Trucker',
@@ -554,8 +554,8 @@
             },
             {
                 id: 'merino-sweater',
-                sku: '#ATL-309',
-                qrPayload: 'ATELIER:ATL-309',
+                sku: '#HM-309',
+                qrPayload: 'HM:HM-309',
                 shortName: 'Merino Sweater',
                 title: 'Merino Wool Knit Sweater',
                 tagSpec: '19.5 Micron • Drop-Shoulder',
@@ -1473,7 +1473,7 @@
                         const payload = code.data.trim().toUpperCase();
 
                         let matchedIdx = GARMENTS.findIndex(g =>
-                            payload.includes(g.sku.replace('#', '')) || payload === g.qrPayload
+                            payload.includes(g.sku.replace('#', '')) || payload.includes(g.sku.replace('#HM-', 'ATL-')) || payload === g.qrPayload
                         );
                         if (matchedIdx === -1) matchedIdx = 0;
 
@@ -1788,7 +1788,7 @@
                 <div class="rounded-2xl bg-paper text-ink p-3.5 flex items-center justify-between gap-3">
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="font-semibold text-xs tracking-widest uppercase">ATELIER</span>
+                            <span class="font-bold text-xs tracking-widest uppercase">H&amp;M</span>
                             <span class="font-mono text-[10px] text-neutral-500">${g.sku}</span>
                         </div>
                         <p class="font-semibold text-xs tracking-tight">${g.title}</p>
@@ -1844,7 +1844,7 @@
 
             ctx.fillStyle = '#121211';
             ctx.font = 'bold 26px Georgia, serif';
-            ctx.fillText('ATELIER // AR', 42, 68);
+            ctx.fillText('H&M // AR', 42, 68);
 
             ctx.font = 'bold 18px monospace';
             ctx.fillStyle = '#C86D51';
@@ -1870,13 +1870,13 @@
             ctx.fillStyle = '#121211';
             ctx.font = 'bold 15px monospace';
             ctx.textAlign = 'center';
-            ctx.fillText('SCAN WITH ATELIER AR CAMERA', 210, 475);
+            ctx.fillText('SCAN WITH H&M AR CAMERA', 210, 475);
             ctx.font = '13px monospace';
             ctx.fillStyle = '#C86D51';
             ctx.fillText(g.qrPayload, 210, 502);
 
             const link = document.createElement('a');
-            link.download = `ATELIER-AR-TAG-${g.sku.replace('#', '')}.png`;
+            link.download = `HM-AR-TAG-${g.sku.replace('#', '')}.png`;
             link.href = outCanvas.toDataURL('image/png');
             link.click();
         }
